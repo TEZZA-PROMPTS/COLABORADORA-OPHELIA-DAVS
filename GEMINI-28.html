@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- TÍTULO LIMPO PARA O LINK -->
+  <title>OLIVER LEWIS • PROMPTS</title>
+
+  <!-- CONFIGURAÇÃO PARA O LINK FICAR COMPACTO -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OLIVER LEWIS • PROMPTS">
+  <meta property="og:title" content="OLIVER LEWIS • PROMPTS">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tezza-prompts.github.io/COLABORADOR-OLIVER-LEWIS/GEMINI-01.html">
+  <meta name="description" content="TEZZA PROMPTS OFICIAL">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Bangers&display=swap" rel="stylesheet">
+
+  <style>
+    /* CURSOR SETA ESTILO SPIDER-VERSE */
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      cursor: url('https://cur.cursors-4u.net/games/gam-4/gam372.cur'), auto !important;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background-color: #050505;
+      background-image: 
+        radial-gradient(circle at 20% 35%, rgba(230, 36, 41, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 65%, rgba(0, 90, 156, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255, 230, 0, 0.08) 0%, transparent 60%),
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 18px 18px;
+      min-height:100vh;
+      overflow-x:hidden;
+      color:#ffffff;
+      position:relative;
+      transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    body.spiderverse-active{
+      background-color: #020014;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(255, 230, 0, 0.45), transparent 35%),
+        radial-gradient(circle at 80% 15%, rgba(0, 214, 255, 0.45), transparent 35%),
+        radial-gradient(circle at 50% 70%, rgba(230, 36, 41, 0.55), transparent 45%),
+        radial-gradient(rgba(255, 255, 255, 0.12) 2px, transparent 2px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 12px 12px;
+    }
+
+    body.spiderverse-active .main-wrapper{
+      filter: saturate(2.2) contrast(1.2) hue-rotate(5deg);
+      animation: spiderversePageShakeContinuous 3s steps(10, end) infinite;
+    }
+
+    @keyframes spiderversePageShakeContinuous {
+      0%, 100% { transform: translate(0,0); }
+      10% { transform: translate(-2px, 1px); }
+      20% { transform: translate(1px, -2px); }
+      30% { transform: translate(-1px, 2px); }
+      40% { transform: translate(2px, -1px); }
+    }
+
+    body.just-copied .main-wrapper {
+      animation: spiderversePageShakeImpact 0.55s steps(6, end) both !important;
+    }
+
+    @keyframes spiderversePageShakeImpact{
+      0%{ transform:translate(0,0) skew(0deg); }
+      15%{ transform:translate(-10px,5px) skew(-2deg); }
+      30%{ transform:translate(8px,-6px) skew(2deg); }
+      45%{ transform:translate(-6px,-4px) skew(-1deg); }
+      60%{ transform:translate(7px,5px) skew(2deg); }
+      75%{ transform:translate(-4px,3px) skew(-1deg); }
+      100%{ transform:translate(0,0) skew(0deg); }
+    }
+
+    .web-background{
+      position:fixed;
+      inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 80px 80px;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .main-wrapper {
+      position: relative;
+      max-width: 950px;
+      margin: auto;
+      min-height: 100vh;
+      z-index: 2;
+      transition: filter 0.5s ease;
+    }
+
+    /* MILES MORALES CAINDO - RESTAURADO TEMPO 1S E AJUSTADO POSIÇÃO */
+    .spiderman-falling {
+      position: absolute; 
+      right: -60px; 
+      top: -400px; 
+      width: 300px;
+      height: auto;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      animation: spiderMilesArrival 1s ease-out forwards;
+    }
+
+    @keyframes spiderMilesArrival {
+      0% { top: -400px; opacity: 0; transform: scale(0.7); }
+      20% { opacity: 1; }
+      50% { top: 70px; opacity: 1; transform: scale(1.1); }
+      70% { top: 55px; transform: scale(1); }
+      100% { top: 60px; opacity: 1; transform: scale(1); }
+    }
+
+    .floating-spider{
+      position:fixed;
+      width:130px;
+      height:auto;
+      opacity:0.35;
+      z-index:1;
+      pointer-events:none;
+      animation:float 8s ease-in-out infinite;
+      filter: drop-shadow(0 0 15px rgba(230, 36, 41, 0.4));
+    }
+
+    .spider-top-left{ top:40px; left:30px; }
+    .spider-bottom-right{ bottom:40px; right:30px; animation-delay:2.5s; }
+
+    @keyframes float{
+      0%,100%{ transform:translateY(0px) rotate(-5deg); }
+      50%{ transform:translateY(-30px) rotate(10deg); }
+    }
+
+    .falling-webs{
+      position:fixed;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    .falling-webs span{
+      position:absolute;
+      top:-10%;
+      font-size:28px;
+      opacity:0.3;
+      animation:fall linear infinite;
+      filter: drop-shadow(0 0 5px white);
+    }
+
+    .falling-webs span:nth-child(1){ left:10%; animation-duration:14s; }
+    .falling-webs span:nth-child(2){ left:25%; animation-duration:18s; }
+    .falling-webs span:nth-child(3){ left:45%; animation-duration:15s; }
+    .falling-webs span:nth-child(4){ left:65%; animation-duration:20s; }
+    .falling-webs span:nth-child(5){ left:80%; animation-duration:16s; }
+    .falling-webs span:nth-child(6){ left:95%; animation-duration:13s; }
+
+    @keyframes fall{
+      0%{ transform:translateY(-100px) rotate(0deg) scale(0.8); }
+      50%{ transform: scale(1.1); }
+      100%{ transform:translateY(120vh) rotate(720deg) scale(0.8); }
+    }
+
+    header{
+      position:relative;
+      z-index:3;
+      text-align:center;
+      padding:80px 20px 50px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:22px;
+      margin-bottom:25px;
+    }
+
+    .logo span{
+      font-family:'Bangers', cursive;
+      font-size:5.5rem;
+      color:#e62429;
+      text-shadow:
+        5px 5px 0 #000,
+        -2px -2px 0 #00d6ff;
+      letter-spacing:4px;
+      transform: skew(-5deg);
+    }
+
+    .spider-icon-gif{
+      width:85px;
+      height:auto;
+      animation:pulse 2.5s infinite ease-in-out;
+      filter: drop-shadow(0 0 10px rgba(230, 36, 41, 0.6));
+    }
+
+    @keyframes pulse{
+      0%,100%{ transform:scale(1) rotate(0deg); }
+      50%{ transform:scale(1.25) rotate(10deg); }
+    }
+
+    .sub{
+      color:#fff;
+      font-size:1.2rem;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:3px;
+      background:#005a9c;
+      display:inline-block;
+      padding:8px 25px;
+      transform:skew(-15deg);
+      box-shadow:
+        8px 8px 0 #e62429,
+        -4px -4px 0 #000;
+      border: 2px solid #000;
+    }
+
+    .container{
+      position:relative;
+      z-index:3;
+      padding:25px;
+    }
+
+    .prompt-box{
+      background:rgba(10,10,10,0.92);
+      backdrop-filter:blur(16px);
+      border:3px solid #e62429;
+      border-radius:24px;
+      padding:35px;
+      box-shadow:
+        0 0 40px rgba(230,36,41,0.25),
+        15px 15px 0 rgba(0,0,0,0.8);
+      transition:0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .prompt-box:hover{
+      transform:translateY(-12px) scale(1.01);
+      border-color:#00d6ff;
+      box-shadow:
+        0 0 50px rgba(0,214,255,0.3),
+        20px 20px 0 rgba(0,0,0,0.9);
+    }
+
+    .prompt-title{
+      font-family:'Bangers', cursive;
+      font-size:2rem;
+      border-left:6px solid #e62429;
+      padding-left:18px;
+      margin-bottom:22px;
+      color: #00d6ff;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    pre{
+      white-space:pre-wrap;
+      background:#050505;
+      border:2px solid #222;
+      border-radius:15px;
+      padding:28px;
+      line-height:1.9;
+      color:#f0f0f0;
+      font-size:1rem;
+      box-shadow: inset 0 0 20px rgba(0,0,0,1);
+    }
+
+    button{
+      margin-top:30px;
+      border:3px solid #000;
+      background:linear-gradient(135deg,#e62429,#b11b1f);
+      color:white;
+      padding:18px 45px;
+      border-radius:15px;
+      cursor:pointer;
+      font-family:'Bangers', cursive;
+      font-size:1.7rem;
+      transition:0.3s;
+      box-shadow:
+        0 12px 30px rgba(230,36,41,0.4),
+        6px 6px 0 #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button:hover{
+      transform:scale(1.08) rotate(-1deg);
+      background:linear-gradient(135deg,#005a9c,#004a80);
+      box-shadow:
+        0 18px 40px rgba(0,90,156,0.5),
+        8px 8px 0 #000;
+      animation: glitchBtn 0.25s infinite;
+    }
+
+    @keyframes glitchBtn {
+      0% { transform: translate(0) scale(1.08); }
+      25% { transform: translate(-3px, 2px) scale(1.08) skew(1deg); }
+      50% { transform: translate(3px, -2px) scale(1.08) skew(-1deg); }
+      75% { transform: translate(-2px, -3px) scale(1.08); }
+      100% { transform: translate(0) scale(1.08); }
+    }
+
+    button img{ width: 35px; height: auto; }
+
+    /* EFEITO SPIDER-VERSE AO COPIAR O PROMPT */
+    #spiderverse-copy-effect{
+      position:fixed;
+      inset:0;
+      z-index:99999;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,230,0,0.65), transparent 35%),
+        radial-gradient(circle at 80% 15%, rgba(0,214,255,0.55), transparent 35%),
+        radial-gradient(circle at 50% 70%, rgba(230,36,41,0.75), transparent 45%),
+        rgba(0,0,0,0.92);
+      opacity:0;
+    }
+
+    #spiderverse-copy-effect.is-active{
+      display:flex;
+      animation:spiderverseOverlayIn 0.5s cubic-bezier(.16,.84,.44,1) forwards;
+    }
+    
+    @keyframes spiderverseOverlayIn{
+      0%{ opacity:0; }
+      100%{ opacity:1; }
+    }
+
+    .spiderverse-content{
+      position:relative;
+      z-index:3;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:25px;
+      transform: scale(0.85);
+      animation:copyCardPopIn 0.6s cubic-bezier(.18,.89,.32,1.28) forwards;
+    }
+    
+    @keyframes copyCardPopIn{
+      0%{ opacity:0; transform:rotate(-12deg) translateY(80px) scale(0.3); }
+      100%{ opacity:1; transform:rotate(-3deg) scale(1); }
+    }
+
+    .spiderverse-content img{
+      width:min(90vw, 480px);
+      height:auto;
+      filter:
+        drop-shadow(15px 18px 0 rgba(0,0,0,0.95)) 
+        drop-shadow(-10px -8px 0 rgba(0,214,255,0.8));
+      animation:copyGifPunch 0.7s steps(3, end) infinite;
+    }
+
+    .spiderverse-copy-title{
+      position:relative;
+      font-family:'Bangers', cursive;
+      font-size:clamp(4rem, 14vw, 9rem);
+      line-height:0.85;
+      color:#ffe600;
+      text-transform:uppercase;
+      letter-spacing:5px;
+      text-align:center;
+      text-shadow:
+        7px 7px 0 #000,
+        -5px -5px 0 #00d6ff,
+        10px 0 0 #e62429;
+      transform:skew(-10deg) rotate(-3deg);
+      animation:titleGlitch 0.35s steps(2, end) infinite;
+    }
+
+    .spiderverse-bam{
+      position:absolute;
+      z-index:4;
+      width:200px;
+      height:200px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:'Bangers', cursive;
+      font-size:3rem;
+      color:#050505;
+      background:#ffe600;
+      clip-path:polygon(50% 0%, 60% 30%, 95% 16%, 72% 45%, 100% 55%, 68% 63%, 82% 96%, 52% 74%, 31% 100%, 33% 66%, 0% 72%, 25% 50%, 4% 23%, 38% 32%);
+      filter:drop-shadow(10px 10px 0 #000);
+      animation:bamBurst 2.3s ease-out forwards;
+    }
+
+    .spiderverse-bam.one{ top:-15%; left:-15%; --bam-rot:-22deg; }
+    .spiderverse-bam.two{ bottom:-10%; right:-15%; --bam-rot:18deg; background:#00d6ff; color:#fff; }
+
+    /* Animações de saída removidas para manter fixo */
+
+    @keyframes copyGifPunch{
+      0%,100%{ transform:translate(0,0) rotate(0deg); }
+      33%{ transform:translate(-12px,6px) rotate(-4deg); }
+      66%{ transform:translate(10px,-8px) rotate(4deg); }
+    }
+
+    @keyframes titleGlitch{
+      0%,100%{ text-shadow:7px 7px 0 #000, -5px -5px 0 #00d6ff, 10px 0 0 #e62429; transform:skew(-10deg) rotate(-3deg); }
+      50%{ text-shadow:10px 3px 0 #000, -10px 0 0 #00d6ff, 15px -3px 0 #e62429; transform:skew(-12deg) rotate(-4deg) translate(5px, -3px); }
+    }
+
+    @keyframes bamBurst{
+      0%{ opacity:0; transform:rotate(var(--bam-rot, 0deg)) scale(0); }
+      15%{ opacity:1; transform:rotate(var(--bam-rot, 0deg)) scale(1.25); }
+      80%{ opacity:1; transform:rotate(var(--bam-rot, 0deg)) scale(1); }
+      100%{ opacity:0; transform:rotate(var(--bam-rot, 0deg)) scale(0.4); }
+    }
+
+    footer{
+      text-align:center;
+      padding:50px 20px;
+      color:#aaa;
+      position:relative;
+      z-index:3;
+      line-height:2;
+      font-weight: 500;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    /* MEDIA QUERIES PARA RESPONSIVIDADE DO MILES - FOCO NA POSIÇÃO */
+    @media(max-width:1100px){
+      .spiderman-falling { right: -20px; width: 250px; }
+    }
+
+    @media(max-width:900px){
+      .spiderman-falling {
+        right: 20px; /* Voltado para a direita conforme estava bom */
+        width: 220px;
+        animation: spiderMilesArrivalTablet 1s ease-out forwards;
+      }
+      @keyframes spiderMilesArrivalTablet {
+        0%  { top: -300px; opacity: 0; transform: scale(0.7); }
+        20% { opacity: 1; }
+        50% { top: 170px; opacity: 1; transform: scale(1.1); }
+        70% { top: 155px; transform: scale(1); }
+        100%{ top: 160px; opacity: 1; transform: scale(1); }
+      }
+    }
+
+    @media(max-width:700px){
+      .logo span{ font-size:3.5rem; }
+      .spider-icon-gif{ width:65px; }
+      pre{ font-size:0.9rem; padding: 20px; }
+      button{ width:100%; font-size: 1.5rem; }
+      .spiderman-falling {
+        right: 10px;
+        transform: none;
+        width: 140px;
+        animation: spiderMilesArrivalMobile 1s ease-out forwards !important;
+      }
+      @keyframes spiderMilesArrivalMobile {
+        0%  { top: -200px; opacity: 0; transform: scale(0.7); }
+        20% { opacity: 1; }
+        50% { top: 200px; opacity: 1; transform: scale(1.1); } /* Descido mais um pouco (totalizando o ajuste do dedo midinho) */
+        70% { top: 185px; transform: scale(1); }
+        100%{ top: 190px; opacity: 1; transform: scale(1); }
+      }
+      .spiderverse-bam{ width:130px; height:130px; font-size:2rem; }
+      .spiderverse-copy-title { font-size: 4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="web-background"></div>
+  <div class="main-wrapper">
+    <img id="miles-morales" src="" class="spiderman-falling" alt="">
+    
+    <header>
+      <div class="logo">
+        <div id="spider-left"></div>
+        <span>OLIVER LEWIS</span>
+        <div id="spider-right"></div>
+      </div>
+      <div class="sub">TEZZA PROMPTS OFICIAL</div>
+    </header>
+
+    <div class="container">
+      <div class="prompt-box">
+        <div class="prompt-title">OLIVER LEWIS COLABORADOR</div>
+        <pre id="prompt1">
+          
+GEMINI [MODO PRO]
+        
+Ultra-realistic cinematic avatar 3D male portrait, Blender Cycles render in CGI, inspired by Seedream 5.0 realism and high-end IMVU/The Sims virtual aesthetics. Clearly a fictional digital avatar and not a real photograph. Hyper-detailed virtual influencer design with stylized CGI masculine proportions, luxury editorial aesthetics, advanced cinematic lighting, ultra-polished 3D rendering, and “TEZZA PROMPTS” text at the bottom center in elegant minimalist typography.
+
+CAMERA & COMPOSITION
+
+Vertical 9:16 aspect ratio outdoor formal portrait. Close-up composition focusing on the head and upper torso. The camera angle is a slightly low-perspective selfie, capturing the subject against a modern architectural background during golden hour. Sharp focus on the facial features, the texture of the black suit, and the luxury tie detail. The background features warm-toned architectural pillars and a glimpse of a sunset sky, creating a realistic and sophisticated depth of field.
+
+POSE & BODY POSITIONING
+
+Subject is in a sophisticated, formal pose, as if taking a selfie at a high-end event or wedding. One arm is extended to capture the shot. The head is tilted slightly, looking directly at the camera with a calm and confident energy. The shoulders are relaxed, and the overall posture is modern and elegant, typical of a luxury lifestyle influencer's formal social media post.
+
+HEAD POSITION & GAZE
+
+Head is positioned straight and slightly tilted, looking directly toward the camera lens with a calm and confident gaze. The eyes are relaxed, conveying a sense of cool composure and sophistication. The positioning feels natural and photogenic, capturing a moment during a golden hour event.
+
+FACIAL EXPRESSION
+
+Calm and confident facial expression. The lips are softly parted in a neutral line, conveying a sense of modern urban intelligence and sophisticated energy, fitting a luxury virtual influencer's formal lifestyle aesthetic.
+
+FACE & IDENTITY
+
+Adult male CGI avatar with sharp masculine facial structure, defined jawline, and sculpted cheekbones. Almond-shaped hazel eyes and thick naturally groomed eyebrows. A thin mustache and a neatly trimmed goatee frame the mouth. Distinctive lightning-like scars are visible on the forehead and cheek, preserving the character's unique identity. The facial features are symmetrical and follow the established visual identity of the avatar.
+
+HAIR
+
+Short black hair styled in a clean, textured look with a sharp fade on the sides and a well-maintained, slightly tousled top with a single strand falling naturally over the forehead. The rendering shows realistic depth and individual strand simulation, consistent with high-fidelity Blender hair dynamics.
+
+ACCESSORIES & DETAILS
+
+A small silver hoop earring is visible in the ear. A luxury black tie with a distinctive triangular metallic logo (e.g., Prada style) is worn. The skin shows realistic highlights and warm reflections from the golden hour sunlight. The texture of the black suit jacket and the crisp white shirt underneath are rendered with high precision.
+
+OUTFIT
+
+Subject is wearing a sophisticated formal outfit: a tailored black suit jacket over a crisp white dress shirt and a black silk tie. The fabric textures are highly detailed, showing the subtle sheen of the suit and the soft finish of the shirt. The outfit is elegant, modern, and reflects a contemporary luxury formal style.
+
+BODY & PHYSIQUE
+
+Athletic masculine build, with broad shoulders and a strong neck. The fit of the suit emphasizes the subject's toned upper-body structure, consistent with the avatar's identity.
+
+SKIN & REALISM
+
+Ultra-detailed Seedream 5.0 skin rendering with realistic pores, a subtle hydrated sheen, and physically accurate subsurface scattering. Warm, golden sunset highlights are visible on the forehead, nose, and cheekbones, creating a polished CGI realism.
+
+LIGHTING
+
+Warm, direct golden hour sunset lighting coming from the side, creating vibrant highlights and soft shadows on the subject's face and formal attire. The lighting is natural and atmospheric, emphasizing the sophisticated outdoor setting.
+
+ENVIRONMENT
+
+A modern architectural outdoor environment. Warm-toned pillars and a glimpse of a clear sunset sky are visible in the background. The setting is realistic and fits the "luxury event" or "formal lifestyle" aesthetic of a high-end influencer.
+
+MOOD & AESTHETIC
+
+Sophisticated, elegant, and confident lifestyle aesthetic. The mood is calm and authentic, blending luxury influencer culture with a formal, high-end social setting during golden hour. The overall feel is stylish, smart, and contemporary.
+
+STYLE & RENDER QUALITY
+
+Ultra-photorealistic Blender Cycles CGI render, cinematic realism, Seedream 5.0 masculine beauty rendering, 8K UHD quality, physically accurate lighting and materials, realistic skin micro-detail, IMVU-inspired avatar repaint aesthetics, high-fidelity masculine CGI rendering, realistic atmospheric depth, polished virtual influencer styling, advanced ray tracing, realistic reflections, luxury editorial lighting, ultra-clean cinematic render quality, and clearly fictional CGI-avatar aesthetics instead of a real photograph.
+          
+          
+        </pre>
+        <button onclick="copyPrompt(event,'prompt1')">
+          <div id="btn-spider"></div> Copiar Prompt
+        </button>
+      </div>
+    </div>
+
+    <footer>
+      MARQUE @oliverr.vuh
+      <br>
+      OLIVER LEWIS • TEZZA PROMPTS — Conteúdo protegido.
+    </footer>
+  </div>
+
+  <div class="falling-webs">
+    <span>🕸️</span><span>🕸️</span><span>🕸️</span><span>🕸️</span><span>🕸️</span><span>🕸️</span>
+  </div>
+
+  <div id="spider-float-1"></div>
+  <div id="spider-float-2"></div>
+
+  <div id="spiderverse-copy-effect" aria-hidden="true">
+    <div class="spiderverse-content">
+      <div class="spiderverse-bam one">THWIP!</div>
+      <img id="copy-spiderverse-gif" src="" alt="">
+      <div class="spiderverse-copy-title">PROMPT COPIADO!</div>
+        <div class="spiderverse-copy-title">MARQUE @oliverr.vuh </div>
+      <div class="spiderverse-bam two">POW!</div>
+    </div>
+  </div>
+
+  <script>
+    const spiderGif = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGNtMGN0bzMxdXNxMmcybDF1NG9sejRpdnRudzE3Z2cyMzE0NTJncCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/AkPwUFJqth1uUhMoMb/giphy.gif";
+    const milesGif = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmxkeHJ6MXpxa3NicHM3NzVpYjFtNTIxNWVyMGUybTZnd2pmazVveiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/QP7Iw9BfERn7S2UK4e/giphy.gif";
+    const copySpiderverseGif = "https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZzUzYTAwb3V5bGhjcjF6cjg2OGs2eDZzZ2Iwem1uNXYyZ3RrMHg0MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/x7WXCEYwnbvDe3GM3e/giphy.gif";
+    const SPIDER_THWIP_AUDIO_URL = "https://www.myinstants.com/media/sounds/black-suit-spider-man.mp3";
+
+    window.addEventListener('load', () => {
+      document.getElementById('spider-left').innerHTML = `<img src="${spiderGif}" class="spider-icon-gif" alt="">`;
+      document.getElementById('spider-right').innerHTML = `<img src="${spiderGif}" class="spider-icon-gif" alt="">`;
+      document.getElementById('spider-float-1').innerHTML = `<img src="${spiderGif}" class="floating-spider spider-top-left" alt="">`;
+      document.getElementById('spider-float-2').innerHTML = `<img src="${spiderGif}" class="floating-spider spider-bottom-right" alt="">`;
+      document.getElementById('btn-spider').innerHTML = `<img src="${spiderGif}" style="width:35px;height:auto;" alt="">`;
+
+      const miles = document.getElementById('miles-morales');
+      miles.src = milesGif + "?t=" + new Date().getTime();
+      setTimeout(() => { miles.style.display = 'none'; }, 2000); // VOLTADO PARA 2S COMO NO ORIGINAL
+
+      document.getElementById('copy-spiderverse-gif').src = copySpiderverseGif;
+    });
+
+    async function copyPrompt(event,id){
+      const el = document.getElementById(id);
+      try{
+        await navigator.clipboard.writeText(el.innerText.trim());
+      } catch(err){
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        document.execCommand('copy');
+        selection.removeAllRanges();
+      }
+      playSpiderVerseSound();
+      triggerSpiderVerseEffect();
+    }
+
+    function triggerSpiderVerseEffect(){
+      const overlay = document.getElementById('spiderverse-copy-effect');
+      const gif = document.getElementById('copy-spiderverse-gif');
+
+      gif.src = copySpiderverseGif + "?t=" + new Date().getTime();
+      overlay.classList.remove('is-active');
+      
+      document.body.classList.add('spiderverse-active');
+      document.body.classList.add('just-copied');
+      void overlay.offsetWidth;
+      overlay.classList.add('is-active');
+
+      // O setTimeout que removia as classes foi retirado para a tela ficar fixa.
+    }
+
+    function playSpiderVerseSound(){
+      if(SPIDER_THWIP_AUDIO_URL){
+        const audio = new Audio(SPIDER_THWIP_AUDIO_URL);
+        audio.volume = 0.9;
+        audio.play().catch(err => console.warn("Áudio bloqueado:", err));
+      }
+    }
+  </script>
+</body>
+</html>
